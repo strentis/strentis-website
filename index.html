@@ -373,29 +373,326 @@
   .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:16px;align-items:center;margin-top:36px}.flow-card{border:1px solid var(--border);border-radius:12px;padding:24px;background:var(--bg-raised)}.flow-card h3{font-size:1rem;margin:8px 0}.flow-card p{color:var(--text-dim);font-size:.9rem;margin:0}.arrow{color:var(--accent)}
   details{border-bottom:1px solid var(--border);padding:22px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--text-dim);max-width:760px;margin-bottom:0}.contact-panel{border:1px solid var(--accent-dim);border-radius:16px;padding:40px;background:var(--bg-raised)}.small{font-size:.85rem;color:var(--text-dim)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}section{scroll-margin-top:80px}
   @media(max-width:720px){.intro-grid,.explain,.steps,.controls,.flow{grid-template-columns:1fr}.explain{gap:24px}.flow .arrow{text-align:center;transform:rotate(90deg)}.scene{padding:20px}.contact-panel{padding:26px}.hero{padding-top:65px!important}.intro-card h2{font-size:1.3rem}.event{font-size:.8rem}}
+
+/* V3: little workplaces, real boundaries */
+.viz{background:radial-gradient(ellipse at 50% 0,rgba(126,240,194,.055),transparent 65%),#0c0c10;border:1px solid var(--border);border-radius:16px;padding:26px;position:relative;overflow:hidden}
+.viz-label{font: .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin:0 0 24px}
+.bot{--bot-color:var(--accent);display:inline-flex;flex-direction:column;align-items:center;position:relative;color:var(--bot-color);flex-shrink:0}
+.bot-head{display:flex;align-items:center;justify-content:center;gap:12px;width:64px;height:49px;border:2px solid currentColor;border-radius:18px;background:#17251f;position:relative;box-shadow:0 8px 28px #0004}
+.bot-head:before{content:'';width:2px;height:9px;background:currentColor;position:absolute;top:-11px}.bot-head:after{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;position:absolute;top:-16px}
+.eye{width:7px;height:10px;border-radius:4px;background:currentColor}.bot-feet{display:flex;gap:18px;margin-top:5px}.bot-feet:before,.bot-feet:after{content:'';height:6px;width:12px;background:currentColor;border-radius:3px}.bot-name{font: .875rem var(--mono);margin-top:12px;color:var(--text)}
+.bot.purple{--bot-color:#bba6ff}.bot.purple .bot-head{background:#201b32}.bot.amber{--bot-color:#f0c27e}.bot.amber .bot-head{background:#2b2419}.bot.idle{--bot-color:#70707d}.bot.idle .bot-head{background:#19191f}.bot.idle .eye{height:2px}
+.speech{font-size:.875rem;background:var(--bg-raised);border:1px solid var(--border);border-radius:10px 10px 10px 0;padding:9px 13px;display:inline-block;margin-bottom:20px}
+.connector{position:relative;min-width:24px;height:2px;background:var(--accent-dim);flex:1;margin:0 12px}.connector:after{content:'';position:absolute;right:-1px;top:-4px;border-left:7px solid var(--accent);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.connector-label{position:absolute;bottom:10px;left:0;right:0;text-align:center;font: .8rem var(--mono);color:var(--text-dim);white-space:nowrap}.connector.red{background:var(--danger)}.connector.red:after{border-left-color:var(--danger)}
+.viz-row{display:flex;align-items:center;gap:12px}.viz-node{background:var(--bg-raised);border:1px solid var(--border);border-radius:10px;padding:18px;text-align:center;min-width:0}.viz-node strong{display:block;font-size:.95rem}.viz-node small{display:block;font-size:.8rem;color:var(--text-dim);margin-top:6px}
+.hero-workplace{margin-top:44px;padding:32px}.hero-route{display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr;align-items:center;gap:10px}.hero-stage{text-align:center}.hero-stage p{font-size:.875rem;color:var(--text-dim);margin:12px 0 0}.hero-stage strong{display:block;margin-top:12px;font-size:1rem}.hero-route .connector{margin:0;width:100%}.mini-document{width:52px;height:65px;border:1px solid var(--accent-dim);border-radius:5px;background:#13201a;display:inline-flex;flex-direction:column;justify-content:center;padding:10px;gap:7px}.mini-document i{height:2px;background:var(--accent);width:100%;display:block}.mini-document i:last-child{width:65%}.check-seal{display:inline-grid;place-items:center;width:64px;height:64px;border:1px solid var(--accent);border-radius:50%;font-size:1.8rem;color:var(--accent);background:#14241b}
+.play-controls{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}.play-controls button{font:inherit;font-size:.875rem;border:1px solid #41414c;background:#17171e;color:var(--text);border-radius:7px;padding:10px 13px;cursor:pointer}.play-controls button:hover{border-color:var(--accent)}.play-controls button[aria-pressed=true]{background:#192b23;border-color:var(--accent);color:var(--accent)}
+.live-note{font-size:.9rem;color:var(--text-dim);line-height:1.55;min-height:3.2em;margin:18px 0 0}.live-note strong{color:var(--accent)}.work-area{border:1px dashed var(--accent-dim);border-radius:12px;background:#7ef0c207;padding:24px 18px;display:flex;align-items:center;gap:12px}.work-area .viz-node{flex:1;border-color:var(--accent-dim)}.outside-area{display:flex;align-items:center;margin-top:22px}.gate{width:36px;height:42px;border:2px solid var(--danger);border-radius:7px;display:grid;place-items:center;color:var(--danger);font-size:1.3rem;background:#291714;flex-shrink:0}.outside-area .viz-node{flex:1}.permission-viz[data-state=blocked] .gate{animation:nudge .3s 1}.permission-viz[data-state=approved] .gate{color:var(--accent);border-color:var(--accent);background:#15281f}.permission-viz[data-state=approved] .outside-area .connector{background:var(--accent-dim)}.permission-viz[data-state=approved] .outside-area .connector:after{border-left-color:var(--accent)}
+.folder-icon{display:block;width:37px;height:25px;border:1px solid currentColor;color:var(--accent);background:#7ef0c212;border-radius:3px;position:relative;margin:7px auto 12px}.folder-icon:before{content:'';position:absolute;width:16px;height:5px;border:1px solid currentColor;border-bottom:0;border-radius:3px 3px 0 0;left:-1px;top:-6px}
+.data-viz{margin-top:36px}.data-top{display:flex;align-items:center;gap:12px}.data-source{display:flex;align-items:center;gap:16px}.tag{display:inline-block;color:#f0c27e;border:1px solid #6f5936;background:#2b2419;border-radius:4px;padding:4px 7px;font:.75rem var(--mono);margin-top:9px}.data-routes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}.data-route{border-top:2px solid var(--accent-dim);padding-top:14px;position:relative}.data-route:before{content:'↓';position:absolute;top:-17px;left:50%;color:var(--accent);background:#0c0c10;padding:0 8px}.data-route.denied{border-color:#65352f}.data-route.denied:before{color:var(--danger)}.route-label{display:block;margin-top:10px;font:.85rem var(--mono)}
+.report-paper{background:#e9ede7;color:#17221b;border-radius:7px;padding:22px;box-shadow:6px 6px 0 #7ef0c215;transform:rotate(-2deg);margin:20px 8px}.report-title{font: .8rem var(--mono);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #b9c5ba;padding-bottom:12px;margin-bottom:12px}.report-line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:.95rem}.report-line.total{border-top:1px solid #abb9ac;font-weight:700;margin-top:6px;padding:10px 6px;background:#cfe5d3}.report-line.total.wrong{background:#f5c3b9;color:#7d2117}.report-paper strong{color:inherit}.report-top{display:flex;align-items:center;justify-content:space-between;gap:20px}.report-top .speech{margin-bottom:0}.inspection{display:flex;align-items:center;gap:14px;margin-top:25px}.inspection .check-seal{width:44px;height:44px;font-size:1.25rem;flex-shrink:0}.inspection p{margin:0;font-size:.9rem;color:var(--text-dim)}
+.branch-viz{margin-top:32px}.branch-root{display:flex;justify-content:center}.tree-stem{height:24px;width:1px;background:var(--accent-dim);margin:auto}.branches{display:grid;grid-template-columns:1fr 1fr;gap:22px;border-top:1px solid var(--accent-dim);padding-top:24px}.branch{padding:22px 12px;text-align:center;border:1px solid var(--accent-dim);border-radius:10px;background:#7ef0c205;position:relative}.branch:before{content:'';height:24px;width:1px;background:var(--accent-dim);position:absolute;top:-25px;left:50%}.branch-children{display:flex;justify-content:center;gap:26px;border-top:1px solid var(--accent-dim);padding-top:20px;margin-top:20px}.branch-children .bot{transform:scale(.75);margin:-7px}.branch.stopped{border-color:#66342e;background:#ff6b5e06}.branch.stopped:after{content:'Quarantined';position:absolute;top:10px;right:10px;font:.75rem var(--mono);color:var(--danger)}
+.economy-route{display:grid;grid-template-columns:100px 1fr 100px;align-items:center;gap:24px;margin:35px 0}.exchange-line{border-top:1px solid var(--accent-dim);padding:14px 0;position:relative;text-align:center;font:.875rem var(--mono);color:var(--text-dim)}.exchange-line:first-child:after{content:'→';position:absolute;right:0;top:-13px;color:var(--accent);background:#0c0c10}.exchange-line:last-child:after{content:'←';position:absolute;left:0;top:-13px;color:#bba6ff;background:#0c0c10}.economy-stage{text-align:center}.economy-receipt{border:1px dashed #55515e;border-radius:10px;padding:20px;max-width:470px;margin:auto;text-align:center}.coin{display:inline-grid;place-items:center;width:35px;height:35px;border:1px solid #f0c27e;border-radius:50%;color:#f0c27e;background:#2b2419;margin:0 3px;font:1rem var(--mono)}.economy-receipt p{font-size:.9rem;color:var(--text-dim);margin:12px 0 0}.economy-receipt.settled{border-color:var(--accent)}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}70%{transform:translateX(4px)}}
+@media(max-width:720px){.hero-workplace,.viz{padding:22px 18px}.hero-route{grid-template-columns:1fr;gap:22px}.hero-route>.connector{width:2px;height:24px;margin:auto}.hero-route>.connector:after{transform:rotate(90deg);top:auto;bottom:-4px;right:-3px}.explain{grid-template-columns:1fr}.hero-stage{display:flex;align-items:center;gap:18px;text-align:left}.hero-stage .bot-name{display:none}.hero-stage strong{margin:0}.hero-stage p{margin-top:5px}.data-top{flex-wrap:wrap}.data-top>.connector{flex:0 0 28px}.data-source{flex:1 1 180px}.data-routes{grid-template-columns:1fr}.economy-route{grid-template-columns:70px 1fr 70px;gap:10px}.economy-route .bot-name{font-size:.75rem}.exchange-line{font-size:.75rem}.branch-children{gap:8px}.play-controls button{flex:1 1 auto}.work-area{padding:22px 12px}.caption{font-size:.8125rem}.live-note{min-height:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+/* V4 — Choreographed motion, intentionally preserving the cartoon characters. */
+.motion-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+.motion-toolbar .viz-label{margin:0}
+.motion-toggle{font:500 .78rem var(--mono);background:#15171b;color:#d8e3df;border:1px solid #3b4944;border-radius:7px;padding:9px 12px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.motion-toggle:hover{background:#202b27;border-color:var(--accent-dim);color:var(--accent)}
+.motion-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.motion-viewport{overflow:hidden;border-radius:10px}
+.motion-scene{display:block;width:100%;height:auto;overflow:visible}
+.motion-scene text{font-family:var(--sans);fill:var(--text);font-size:16px}
+.motion-scene .muted{fill:#a9a9b4;font-size:14px}
+.motion-scene .mint{fill:var(--accent)}
+.motion-scene .red{fill:var(--danger)}
+.motion-scene .route{stroke:#3a5c50;stroke-width:2;stroke-dasharray:6 7;fill:none}
+.motion-scene .room{fill:#101b16;stroke:#3a5c50;stroke-width:1.5}
+.motion-scene .panel{fill:#17171e;stroke:#41414c;stroke-width:1.5}
+.motion-scene .paper{fill:#e9ede7;stroke:#96b7a0}
+.motion-scene .ink{stroke:#365940;stroke-width:3}
+.motion-scene .agent-face{fill:#183126;stroke:#7ef0c2;stroke-width:2}
+.motion-scene .agent-eye{fill:#7ef0c2}
+.hero-workplace{background:radial-gradient(ellipse at 50% 0%,rgba(126,240,194,.04),transparent 72%),#0c0c10}
+.hero-panel-one{fill:#18281f;stroke:#567d67;stroke-width:1.5}
+.hero-panel-two,.hero-panel-three{fill:#17171e;stroke:#41414c;stroke-width:1.5}
+.hero-task-flight,.hero-doc,.hero-stamp,.hero-scanner{opacity:0}
+.hero-worker{transform-box:fill-box;transform-origin:50% 85%}
+.verification-slot{fill:transparent;stroke:#52675b;stroke-width:1.5;stroke-dasharray:5 5}
+.hero-progress{height:2px;background:#303b36;border-radius:3px;overflow:hidden;margin:7px 16px 1px}
+.hero-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#346d55,#7ef0c2);transform:scaleX(0);transform-origin:left}
+.hero-workplace.is-playing .hero-progress span{animation:story-progress 7.2s linear forwards}
+.hero-workplace.is-playing .hero-task-flight{animation:hero-task-handoff 7.2s cubic-bezier(.42,0,.2,1) forwards}
+.hero-workplace.is-playing .hero-worker{animation:hero-worker-ack 7.2s ease-in-out forwards}
+.hero-workplace.is-playing .hero-doc{animation:hero-finished-work 7.2s cubic-bezier(.4,0,.22,1) forwards}
+.hero-workplace.is-playing .hero-scanner{animation:hero-inspection 7.2s linear forwards}
+.hero-workplace.is-playing .hero-stamp{transform-box:fill-box;transform-origin:center;animation:hero-confirm 7.2s cubic-bezier(.2,.9,.2,1) forwards}
+.hero-workplace.is-playing .hero-panel-one{animation:hero-first-active 7.2s linear forwards}
+.hero-workplace.is-playing .hero-panel-two{animation:hero-second-active 7.2s linear forwards}
+.hero-workplace.is-playing .hero-panel-three{animation:hero-third-active 7.2s linear forwards}
+.hero-workplace.is-complete .hero-panel-one,.hero-workplace.is-complete .hero-panel-two{fill:#17171e;stroke:#41414c}
+.hero-workplace.is-complete .hero-panel-three{fill:#1c3226;stroke:#7ef0c2}
+.hero-workplace.is-complete .hero-doc{opacity:1;transform:translateX(165px)}
+.hero-workplace.is-complete .hero-stamp{opacity:1;transform:scale(1)}
+.hero-workplace.is-complete .hero-progress span{transform:scaleX(1)}
+@keyframes story-progress{to{transform:scaleX(1)}}
+@keyframes hero-task-handoff{0%,10%{opacity:0;transform:translateX(0)}13%{opacity:1}32%{opacity:1;transform:translateX(285px)}37%,100%{opacity:0;transform:translateX(285px)}}
+@keyframes hero-worker-ack{0%,30%,48%,100%{transform:translateY(0)}36%{transform:translateY(-4px)}41%{transform:translateY(1px)}}
+@keyframes hero-finished-work{0%,49%{opacity:0;transform:translateX(0)}53%{opacity:1;transform:translateX(0)}75%,100%{opacity:1;transform:translateX(165px)}}
+@keyframes hero-inspection{0%,75%{opacity:0;transform:translateY(0)}77%{opacity:.95;transform:translateY(0)}88%{opacity:.95;transform:translateY(61px)}90%,100%{opacity:0;transform:translateY(61px)}}
+@keyframes hero-confirm{0%,88%{opacity:0;transform:scale(.85)}94%,100%{opacity:1;transform:scale(1)}}
+@keyframes hero-first-active{0%,28%{fill:#1d3829;stroke:#7ef0c2}35%,100%{fill:#17171e;stroke:#41414c}}
+@keyframes hero-second-active{0%,29%{fill:#17171e;stroke:#41414c}36%,69%{fill:#1d3829;stroke:#7ef0c2}76%,100%{fill:#17171e;stroke:#41414c}}
+@keyframes hero-third-active{0%,69%{fill:#17171e;stroke:#41414c}77%,100%{fill:#1d3829;stroke:#7ef0c2}}
+.mobile-story{display:none}
+/* Permission demo: robot motion is controlled by the clicked action, never an idle loop. */
+.permission-runner{transform:translate(0,0)}
+.permission-impact{opacity:0}
+.permission-stop{fill:#281813;stroke:#85463e;transition:fill .28s,stroke .28s}
+.permission-viz[data-approved=true] .permission-stop{fill:#153b25;stroke:#7ef0c2}
+.permission-viz[data-approved=true] #permission-gate{fill:#7ef0c2}
+.permission-viz[data-state=inside] .permission-runner{animation:permission-inside 1.55s cubic-bezier(.25,.8,.3,1) forwards}
+.permission-viz[data-state=blocked] .permission-runner{animation:permission-bounce 2.3s cubic-bezier(.3,.7,.3,1) forwards}
+.permission-viz[data-state=blocked] .permission-impact{animation:permission-impact 2.3s linear forwards}
+.permission-viz[data-state=blocked] .permission-stop{animation:permission-gate-stop 2.3s linear forwards}
+.permission-viz[data-state=approved] .permission-runner{animation:permission-enter 2s cubic-bezier(.25,.8,.3,1) forwards}
+.permission-viz[data-state=approved] .permission-stop{fill:#153b25;stroke:#7ef0c2}
+@keyframes permission-inside{0%{transform:translate(0,0)}100%{transform:translate(214px,0)}}
+@keyframes permission-bounce{0%,12%{transform:translate(0,0)}51%{transform:translate(115px,125px)}56%{transform:translate(103px,125px)}66%{transform:translate(108px,125px)}100%{transform:translate(0,0)}}
+@keyframes permission-impact{0%,46%,65%,100%{opacity:0}51%,59%{opacity:1}}
+@keyframes permission-gate-stop{0%,46%,65%,100%{fill:#281813;stroke:#85463e}51%,59%{fill:#56261d;stroke:#ff6b5e}}
+@keyframes permission-enter{0%{transform:translate(0,0)}48%{transform:translate(167px,125px)}100%{transform:translate(250px,125px)}}
+.permission-viz .play-controls button{transition:border-color .2s,color .2s,background .2s}
+.permission-viz .play-controls button[aria-pressed=true]{border-color:var(--accent-dim);background:#1b2a22;color:var(--accent)}
+/* Sensitive-data demonstration has one directional transformation and a persistent outcome. */
+.data-parcel{opacity:0}
+.data-report-tag{opacity:.25}
+.data-viz.is-playing .data-parcel{animation:data-pass 6s cubic-bezier(.45,0,.2,1) forwards}
+.data-viz.is-playing .data-report-tag{animation:data-mark 6s linear forwards}
+.data-viz.is-playing .data-agent{animation:data-process 6s ease-in-out forwards}
+.data-viz.is-complete .data-report-tag{opacity:1}
+@keyframes data-pass{0%,10%{opacity:0;transform:translateX(0)}14%{opacity:1}43%,60%{opacity:1;transform:translateX(274px)}81%{opacity:1;transform:translateX(550px)}92%,100%{opacity:0;transform:translateX(550px)}}
+@keyframes data-mark{0%,78%{opacity:.25}84%,100%{opacity:1}}
+@keyframes data-process{0%,42%,59%,100%{opacity:1}49%,53%{opacity:.58}}
+.data-mobile-story{display:none}
+/* Evidence: scan only a newly selected report, then show the outcome. */
+.report-paper{position:relative;overflow:hidden;transform:rotate(-1deg);margin:18px 8px 20px;transition:border-color .22s}
+.report-paper:after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:#26a66b;box-shadow:0 0 15px rgba(38,166,107,.5);opacity:0;pointer-events:none}
+.report-demo.is-checking .report-paper:after{animation:report-scan-once .86s ease-in-out forwards}
+.report-demo.is-checking .inspection .check-seal{animation:verdict-appear .6s cubic-bezier(.2,.8,.2,1) .72s both}
+.report-demo .inspection .check-seal{transition:color .2s,border-color .2s}
+@keyframes report-scan-once{0%{opacity:0;top:0}15%{opacity:1;top:0}85%{opacity:1;top:100%}100%{opacity:0;top:100%}}
+@keyframes verdict-appear{0%{opacity:.25;transform:scale(.9)}100%{opacity:1;transform:scale(1)}}
+/* The future economy is intentionally dormant until an outcome is selected. */
+.economy-route{position:relative}
+.exchange-line{overflow:hidden}
+.exchange-line:before{content:'▤';position:absolute;top:1px;left:0;color:var(--accent);font-size:22px;opacity:0}
+.exchange-line:last-child:before{color:#bba6ff;left:calc(100% - 24px)}
+.economy-receipt .coin{transition:transform .3s,opacity .3s}
+.economy-receipt[data-outcome=pass] .coin{animation:token-settle .7s cubic-bezier(.2,.9,.28,1) both}
+.economy-receipt[data-outcome=pass] .coin:nth-child(2){animation-delay:.09s}
+.economy-receipt[data-outcome=pass] .coin:nth-child(3){animation-delay:.18s}
+.economy-receipt[data-outcome=fail]{border-color:#66342e}
+.economy-receipt[data-outcome=fail] .coin{opacity:.35}
+@keyframes token-settle{0%{transform:translateY(-8px);opacity:.15}100%{transform:translateY(0);opacity:1}}
+/* Quarantine reads as an intentional system-state transition, not a constant dance. */
+.branch .bot-head{transition:transform .45s cubic-bezier(.25,.8,.25,1),opacity .35s,filter .35s}
+.branch .bot-feet{transition:opacity .35s}
+.branch.stopped{transition:background .3s,border-color .3s}
+.branch.stopped .bot-head{transform:translateY(4px);opacity:.55;filter:grayscale(1)}
+.branch.stopped .bot-feet{opacity:.25}
+.branch.stopped .branch-children .bot:nth-child(1) .bot-head{transition-delay:.08s}
+.branch.stopped .branch-children .bot:nth-child(2) .bot-head{transition-delay:.15s}
+/* Buttons and layout */
+.play-controls button:hover{background:#202b27;border-color:#5a7967}
+.viz .live-note{border-left:2px solid #416957;padding-left:12px}
+@media(max-width:720px){
+  .hero-workplace{padding:20px 16px}
+  .hero-viewport,.hero-progress{display:none}
+  .mobile-story{display:grid;gap:10px;margin-top:22px}
+  .mobile-story-step{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 12px;border-radius:10px;border:1px solid #303b35;background:#151b19}
+  .mobile-story-step .story-index{font:.72rem var(--mono);color:var(--accent)}
+  .mobile-story-step strong{font-size:.92rem;display:block;line-height:1.3}
+  .mobile-story-step span.story-caption{display:block;font-size:.78rem;color:var(--text-dim);margin-top:3px}
+  .mobile-story-step .bot{transform:scale(.62);transform-origin:center;margin:-14px -10px -20px 0}
+  .mobile-story-step .bot-name{display:none}
+  .mobile-story-step .story-symbol{font:1.25rem var(--mono);color:var(--accent)}
+  .hero-workplace.is-playing .mobile-story-step{animation:mobile-step-arrive .45s ease-out both}
+  .hero-workplace.is-playing .mobile-story-step:nth-child(2){animation-delay:1.3s}
+  .hero-workplace.is-playing .mobile-story-step:nth-child(3){animation-delay:2.6s}
+  @keyframes mobile-step-arrive{0%{opacity:.5;transform:translateY(5px);border-color:#303b35}100%{opacity:1;transform:translateY(0);border-color:#53816c}}
+  .data-viz>.motion-viewport{display:none}
+  .data-mobile-story{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:12px 0 18px}
+  .data-mini-card{background:#17171e;border:1px solid #41414c;border-radius:9px;padding:12px 8px;min-width:0;text-align:center}
+  .data-mini-card strong{display:block;font-size:.78rem}
+  .data-mini-card span{font:.72rem var(--mono);color:#f0c27e;display:block;margin-top:8px}
+  .data-mini-arrow{color:var(--accent);font-size:1.25rem}
+  .motion-toolbar{gap:8px}
+  .motion-toolbar .viz-label{font-size:.68rem;line-height:1.4}
+  .motion-toggle{font-size:.7rem;padding:8px 9px;flex-shrink:0}
+  .report-paper{margin-left:0;margin-right:0;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-workplace .hero-doc{opacity:1;transform:translateX(165px)}
+ .hero-workplace .hero-stamp{opacity:1}
+ .hero-workplace .hero-progress span{transform:scaleX(1)}
+ .data-viz .data-report-tag{opacity:1}
+ .hero-workplace.is-playing *, .data-viz.is-playing *, .permission-viz *, .report-demo *{animation:none!important}
+}
+
+
+/* V5 — passive, viewport-aware storyboards. */
+.site-motion{font: .73rem var(--mono);color:var(--text-dim);background:none;border:0;padding:8px 0;cursor:pointer;white-space:nowrap;transition:color .2s}
+.site-motion:hover{color:var(--accent)} .site-motion[hidden]{display:none}
+nav .wrap{gap:20px} .navlinks{margin-left:auto}
+.scene-phase{font:.71rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin:20px 0 7px;min-height:1.2em}
+.scene-phase[data-tone=ok]{color:var(--accent)}.scene-phase[data-tone=bad]{color:var(--danger)}.scene-phase[data-tone=wait]{color:#f0c27e}
+.viz .scene-phase+.live-note{margin-top:0;min-height:4.6em}.scene-phase+.verdict{margin-top:0;min-height:4em}
+.economy-phase{text-align:center;margin:0 0 10px}.economy-receipt p{min-height:3.1em}
+.auto-paused,.auto-paused *,.auto-paused *::before,.auto-paused *::after{animation-play-state:paused!important}
+.permission-viz[data-state=ready] .permission-runner{transform:translate(0,0)}
+.permission-viz[data-state=inside] .permission-runner{animation:passive-edit 1.35s cubic-bezier(.4,0,.2,1) both}
+.permission-viz[data-state=attempt] .permission-runner{animation:passive-attempt 2s cubic-bezier(.4,0,.2,1) both}
+.permission-viz[data-state=denied] .permission-runner,.permission-viz[data-state=waiting] .permission-runner{transform:translate(120px,125px)}
+.permission-viz[data-state=denied] .permission-stop{fill:#56261d;stroke:var(--danger)}
+.permission-viz[data-state=approved] .permission-runner{animation:passive-approved 1.8s cubic-bezier(.4,0,.2,1) both}
+.permission-viz[data-state=approved] .permission-stop{fill:#153b25;stroke:var(--accent)}
+.permission-viz[data-state=ready] .permission-ok{opacity:.2}
+.permission-viz .permission-ok{transition:opacity .3s}
+@keyframes passive-edit{from{transform:translate(0,0)}to{transform:translate(178px,0)}}
+@keyframes passive-attempt{0%{transform:translate(178px,0)}40%{transform:translate(0,0)}72%{transform:translate(0,125px)}100%{transform:translate(120px,125px)}}
+@keyframes passive-approved{0%{transform:translate(0,0)}35%{transform:translate(0,125px)}100%{transform:translate(260px,125px)}}
+.permission-viz[data-state=waiting] .permission-stop{fill:#30261a;stroke:#f0c27e}
+.permission-viz[data-state=waiting] #permission-gate{fill:#f0c27e}
+.report-demo.is-checking .report-paper:after{animation-duration:1.4s}
+.report-demo.is-checking .inspection .check-seal{animation:none}
+.report-demo .verdict.pending{border-color:#53505b;color:var(--text-dim)}
+.report-demo .verdict{transition:color .25s,border-color .25s}
+.economy-route .exchange-line:before{content:none}
+.economy-stage[data-stage=agreement] .exchange-line:first-child,.economy-stage[data-stage=delivery] .exchange-line:last-child{color:var(--accent);border-top-color:var(--accent)}
+.economy-stage .exchange-line{transition:color .3s,border-color .3s}
+.economy-stage[data-stage=agreement] .economy-receipt .coin,.economy-stage[data-stage=delivery] .economy-receipt .coin{opacity:.5}
+.economy-stage[data-stage=settlement] .economy-receipt[data-outcome=pass]{background:#132019}
+@media(max-width:720px){nav .wrap{gap:10px}.viz .scene-phase+.live-note{min-height:5.4em}.economy-receipt p{min-height:4.6em}}
+@media(prefers-reduced-motion:reduce){.site-motion{display:none!important}.permission-viz .permission-runner{transform:translate(120px,125px)}.permission-viz[data-state=denied] .permission-stop{fill:#56261d;stroke:var(--danger)}}
+
+
+/* Quarantine: show the denied action before the operator intervenes. */
+.branch[data-state=denied]{border-color:#845047;background:#ff6b5e09}
+.branch[data-state=denied] > .bot{--bot-color:var(--danger)}
+.branch[data-state=denied] > .bot .bot-head{background:#301b19}
+.branch.stopped:after{content:none}
+.branch-status{margin-top:18px;padding:10px 6px 0;border-top:1px solid var(--border);font:.75rem/1.5 var(--mono);min-height:4.3em;overflow-wrap:anywhere;color:var(--accent);transition:color .25s}
+.branch-status small{display:block;font:inherit;color:var(--text-dim);margin-top:3px}
+.branch[data-state=denied] .branch-status,.branch.stopped .branch-status{color:var(--danger)}
+.branch-status strong{font-weight:600}
+@media(max-width:480px){.branch-status{font-size:.68rem;min-height:6em}.branches{gap:12px}}
+
+
+/* V7 — portrait compositions use the same artwork, timing and state machine. */
+.hero-portrait,.data-portrait{display:none}
+@media(max-width:720px){
+  .hero-workplace .hero-portrait,.data-viz>.data-portrait{display:block}
+  .hero-workplace .hero-progress{display:block;margin:12px 0 0}
+  .hero-portrait .motion-scene,.data-portrait .motion-scene{max-width:420px;margin-inline:auto}
+  .portrait-caption{margin:3px 0 8px;font-size:.75rem}
+  .hero-workplace.is-playing .hero-portrait .hero-task-flight{animation-name:portrait-task-handoff}
+  .hero-workplace.is-playing .hero-portrait .hero-doc{animation-name:portrait-finished-work}
+  .hero-workplace.is-complete .hero-portrait .hero-doc{transform:translate(-8px,125px)}
+  .data-viz.is-playing .data-portrait .data-parcel{animation-name:portrait-data-pass}
+  .viz .motion-scene text{font-size:16px}
+  .viz .motion-scene .muted{font-size:14px}
+  .wrap{padding-inline:clamp(16px,5vw,24px)}
+  .viz{padding-inline:clamp(12px,4vw,18px)}
+  .branch{min-width:0;padding-inline:8px}
+  .branch-children{gap:7px}
+  .branch-children .bot{transform:none;margin:0;min-width:0}
+  .branch-children .bot-head{width:clamp(30px,10vw,49px);height:34px;border-radius:11px;gap:6px}
+  .branch-children .eye{width:5px;height:7px}
+  .branch-children .bot-feet{gap:10px;margin-top:4px}
+  .branch-children .bot-feet:before,.branch-children .bot-feet:after{width:8px;height:4px}
+  .branch-children .bot-name{font-size:.67rem;white-space:nowrap;margin-top:7px}
+  .branch-status{min-height:6em;padding-inline:0}
+  .report-top{gap:12px}.report-top .speech{min-width:0}
+  .economy-route{grid-template-columns:65px minmax(0,1fr) 65px}
+  .economy-route .bot-name{text-align:center}
+}
+@keyframes portrait-task-handoff{0%,10%{opacity:0;transform:translateY(0)}13%{opacity:1}32%{opacity:1;transform:translateY(163px)}37%,100%{opacity:0;transform:translateY(163px)}}
+@keyframes portrait-finished-work{0%,49%{opacity:0;transform:translate(0,0)}53%{opacity:1;transform:translate(0,0)}75%,100%{opacity:1;transform:translate(-8px,125px)}}
+@keyframes portrait-data-pass{0%,10%{opacity:0;transform:translateY(0)}14%{opacity:1}43%,60%{opacity:1;transform:translateY(121px)}81%{opacity:1;transform:translateY(242px)}92%,100%{opacity:0;transform:translateY(242px)}}
+@media(max-width:720px) and (prefers-reduced-motion:reduce){.hero-workplace .hero-portrait .hero-doc{opacity:1;transform:translate(-8px,125px)}}
+
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#top" class="logo">STRENTIS<span>.</span></a><div class="navlinks"><a href="#agent-immune">agent-immune</a><a href="#agent-contract">agent-contract</a><a href="#vision">Vision</a><a href="docs.html">Docs</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><a href="#top" class="logo">STRENTIS<span>.</span></a><div class="navlinks"><a href="#agent-immune">agent-immune</a><a href="#agent-contract">agent-contract</a><a href="#vision">Vision</a><a href="docs.html">Docs</a><a href="#contact">Contact</a></div><button class="site-motion" type="button" id="site-motion" aria-pressed="false" hidden>Pause motion</button></div></nav>
 <header class="hero" id="top"><div class="wrap">
 <span class="eyebrow">For teams using autonomous coding agents · Private alpha</span>
 <h1>Give AI agents tasks.<br><span class="fade">Keep control in your hands.</span></h1>
 <p class="lede">Set limits on what your agents can and cannot do. Define what success looks like. Strentis envisions a future built on checks and balances for AI agents.</p>
 <div class="cta-row"><a href="#products" class="btn btn-primary">See how it works</a><a href="#contact" class="btn btn-ghost">Request alpha access</a></div>
 <p class="small" style="margin-top:24px">Control. Verification. Consequences.</p>
+<div class="viz hero-workplace" id="hero-story">
+<div class="motion-toolbar"><p class="viz-label">Watch a task become checked work</p></div>
+<div class="motion-viewport hero-viewport"><svg class="motion-scene" viewBox="0 0 840 290" role="img" aria-labelledby="hero-motion-title hero-motion-desc">
+<title id="hero-motion-title">A task is assigned, completed by an agent, and verified</title><desc id="hero-motion-desc">Three stages stay visible. A task reaches an agent, the agent produces a document, and a checking station scans and approves the deliverable.</desc>
+<path class="route" d="M120 155H730"/>
+<rect class="hero-panel-one" x="15" y="55" width="240" height="185" rx="15"/>
+<rect class="hero-panel-two" x="300" y="55" width="240" height="185" rx="15"/>
+<rect class="hero-panel-three" x="585" y="55" width="240" height="185" rx="15"/>
+<text x="40" y="88">You define the task</text><text x="325" y="88">Agent gets to work</text><text x="610" y="88">Evidence is checked</text>
+<rect class="paper" x="50" y="116" width="52" height="65" rx="4"/><path class="ink" d="M60 133h30m-30 12h30m-30 12h20"/>
+<g transform="translate(50 116)"><g class="hero-task-flight"><rect class="paper" width="52" height="65" rx="4"/><path class="ink" d="M10 17h30M10 29h30M10 41h22"/></g></g>
+<g transform="translate(395 132)"><g class="hero-worker"><path d="M28 -10v10" stroke="#7ef0c2" stroke-width="2"/><circle cx="28" cy="-13" r="4" fill="#7ef0c2"/><rect class="agent-face" width="58" height="43" rx="14"/><rect class="agent-eye" x="16" y="15" width="6" height="10" rx="3"/><rect class="agent-eye" x="36" y="15" width="6" height="10" rx="3"/><path d="M12 51h10m14 0h10" stroke="#7ef0c2" stroke-width="5" stroke-linecap="round"/></g></g>
+<rect class="verification-slot" x="642" y="112" width="82" height="78" rx="8"/>
+<g transform="translate(475 117)"><g class="hero-doc"><rect class="paper" width="46" height="60" rx="4"/><path class="ink" d="M9 16h28M9 28h28M9 40h19"/></g></g>
+<g transform="translate(644 117)"><rect class="hero-scanner" width="78" height="3" rx="1.5" fill="#7ef0c2"/></g>
+<g class="hero-stamp"><circle cx="748" cy="164" r="25" fill="#173a26" stroke="#7ef0c2" stroke-width="2"/><path d="m735 164 9 9 16-20" fill="none" stroke="#7ef0c2" stroke-width="4"/></g>
+<text class="muted" x="40" y="217">Scope + requirements</text><text class="muted" x="325" y="217">Enforced permissions</text><text class="muted" x="610" y="217">Your checks. Real evidence.</text>
+<text class="muted" x="15" y="276">Illustrative sequence · Not a recording of the product</text>
+</svg></div>
+<div class="motion-viewport hero-portrait"><svg class="motion-scene" viewBox="0 0 320 485" role="img" aria-labelledby="hero-portrait-title"><title id="hero-portrait-title">A task is assigned, completed by an agent, and verified</title>
+<path class="route" d="M82 95V413"/>
+<rect class="hero-panel-one" x="6" y="6" width="308" height="138" rx="13"/>
+<rect class="hero-panel-two" x="6" y="169" width="308" height="138" rx="13"/>
+<rect class="hero-panel-three" x="6" y="332" width="308" height="138" rx="13"/>
+<text x="119" y="51">You define the task</text><text class="muted" x="119" y="76">Scope + requirements</text>
+<rect class="paper" x="56" y="47" width="52" height="65" rx="4"/><path class="ink" d="M66 64h30m-30 12h30m-30 12h20"/>
+<text x="119" y="214">Agent gets to work</text><text class="muted" x="119" y="239">Enforced permissions</text>
+<g transform="translate(52 214)"><g class="hero-worker"><path d="M28 -10v10" stroke="#7ef0c2" stroke-width="2"/><circle cx="28" cy="-13" r="4" fill="#7ef0c2"/><rect class="agent-face" width="58" height="43" rx="14"/><rect class="agent-eye" x="16" y="15" width="6" height="10" rx="3"/><rect class="agent-eye" x="36" y="15" width="6" height="10" rx="3"/><path d="M12 51h10m14 0h10" stroke="#7ef0c2" stroke-width="5" stroke-linecap="round"/></g></g>
+<text x="119" y="377">Evidence is checked</text><text class="muted" x="119" y="402">Your checks. Real evidence.</text>
+<rect class="verification-slot" x="44" y="372" width="76" height="76" rx="8"/>
+<g transform="translate(56 47)"><g class="hero-task-flight"><rect class="paper" width="52" height="65" rx="4"/><path class="ink" d="M10 17h30M10 29h30M10 41h22"/></g></g>
+<g transform="translate(67 251)"><g class="hero-doc"><rect class="paper" width="46" height="60" rx="4"/><path class="ink" d="M9 16h28M9 28h28M9 40h19"/></g></g>
+<g transform="translate(45 373)"><rect class="hero-scanner" width="74" height="3" rx="1.5" fill="#7ef0c2"/></g>
+<g class="hero-stamp"><circle cx="151" cy="437" r="19" fill="#173a26" stroke="#7ef0c2" stroke-width="2"/><path d="m141 437 7 7 12-15" fill="none" stroke="#7ef0c2" stroke-width="3"/></g>
+</svg><p class="caption portrait-caption">Illustrative sequence · Not a recording of the product</p></div><div class="hero-progress" aria-hidden="true"><span></span></div></div>
 <div class="intro-grid" id="products">
-<a class="intro-card" href="#agent-immune"><span class="product-name">Agent Immune</span><h2>“What can my agent do, and where can my data go?”</h2><p>Control what agents can access, modify, and share. Protect sensitive data and contain compromised agents without disrupting the rest.</p><span class="text-link">Explore the boundary →</span></a>
-<a class="intro-card" href="#agent-contract"><span class="product-name">Agent Contract</span><h2>“Did it do the job?”</h2><p>Define the success criteria before an agentic workflow begins. Get an evidence-backed assessment of what was completed.</p><span class="text-link">Explore the checks →</span></a>
+<a class="intro-card" href="#agent-immune"><span class="product-name">Agent Immune</span><h2>“What can my agent do, and where can my data go?”</h2><p>Control what agents can access, modify, and share. Protect sensitive data and contain compromised agents without disrupting the rest.</p><span class="text-link">Explore the boundary</span></a>
+<a class="intro-card" href="#agent-contract"><span class="product-name">Agent Contract</span><h2>“Did it do the job?”</h2><p>Define the success criteria before an agentic workflow begins. Get an evidence-backed assessment of what was completed.</p><span class="text-link">Explore the checks</span></a>
 </div></div></header>
 <section id="agent-immune"><div class="wrap"><p class="kicker">01 / Control what an agent can do</p><h2>Let it do the work.<br>Keep it in check.</h2>
-<div class="explain"><div><div class="product-name">Agent Immune</div><p>Imagine asking Claude Code to fix a bug in <code>./backend</code>. Agent Immune lets it modify files there while blocking writes elsewhere.</p><p>Or suppose an agent reads a confidential customer file. You can label it as sensitive and restrict which services can receive its data, even if the agent copies it or produces a new report from it.</p><p>These restrictions are enforced at the system level, so agents cannot simply ignore them.</p><a class="text-link" href="docs.html#ai-what">Read about the enforcement →</a></div>
-<div class="scene"><div class="scene-head">Illustrative session / backend</div><div class="task">“Fix the checkout API.”</div><div class="boundary"><div class="boundary-title">Granted write scope: ./backend</div><div class="event"><span>Edit backend/checkout.py</span><span class="status">Allowed</span></div><div class="event"><span>Run backend tests</span><span class="status">Allowed*</span></div></div><div class="event"><span>Overwrite frontend files</span><span class="blocked">Blocked</span></div><div class="event"><span>Needs a wider write scope?</span><span class="waiting">Your approval</span></div><p class="caption">*Tests run with the same limits. Any extra directories or network access they need must be granted.</p></div></div>
+<div class="explain"><div><div class="product-name">Agent Immune</div><p>Imagine asking Claude Code to fix a bug in <code>./backend</code>. Agent Immune lets it modify files there while blocking writes elsewhere.</p><p>Or suppose an agent reads a confidential customer file. You can label it as sensitive and restrict which services can receive its data, even if the agent copies it or produces a new report from it.</p><p>These restrictions are enforced at the system level, so agents cannot simply ignore them.</p><a class="text-link" href="docs.html#ai-what">Read about the enforcement</a></div>
+<div class="viz permission-viz" id="permission-demo" data-state="ready"><p class="viz-label">The workspace gate</p><div class="speech">“I’ll fix the backend bug.”</div><svg class="motion-scene" viewBox="0 0 430 300" role="img" aria-labelledby="gate-title gate-desc"><title id="gate-title">Watch the agent work inside its boundary and get stopped outside it</title><desc id="gate-desc">The worker edits backend files, is denied access to frontend files, and can enter only on a new run after human approval.</desc><rect class="room" x="8" y="10" width="414" height="128" rx="12" stroke-dasharray="6 5"/><text class="muted" x="24" y="37">Granted workspace</text><path class="route" d="M80 88H335M80 88v125h255"/><rect class="panel" x="287" y="50" width="115" height="65" rx="8"/><text x="304" y="88">backend</text><text class="mint permission-ok" x="371" y="42">✓</text><rect class="panel" x="287" y="181" width="115" height="92" rx="8"/><text x="307" y="264">frontend</text><rect class="permission-stop" x="228" y="174" width="29" height="80" rx="5" stroke-width="3"/><text id="permission-gate" class="red" x="235" y="220">×</text><g transform="translate(40 65)"><g class="permission-runner"><path d="M28 -10v10" stroke="#7ef0c2" stroke-width="2"/><circle cx="28" cy="-13" r="4" fill="#7ef0c2"/><rect class="agent-face" width="58" height="43" rx="14"/><rect class="agent-eye" x="16" y="15" width="6" height="10" rx="3"/><rect class="agent-eye" x="36" y="15" width="6" height="10" rx="3"/><path d="M12 51h10m14 0h10" stroke="#7ef0c2" stroke-width="5" stroke-linecap="round"/></g></g><g class="permission-impact"><path d="m217 190-13-8m13 23h-17m17 15-13 8" stroke="#ff6b5e" stroke-width="3"/></g></svg><div class="scene-phase" id="permission-note-phase" aria-hidden="true">01 / Granted scope</div><p class="live-note" id="permission-note">The worker can change backend files. The frontend gate is closed.</p><p class="caption">Illustration only. Wider write scope takes effect on the session’s next run; approval stays within the project’s authority ceiling.</p></div></div>
+<div class="viz data-viz" id="data-story"><div class="motion-toolbar"><p class="viz-label">The label travels with the data</p></div><div class="motion-viewport"><svg class="motion-scene" viewBox="0 0 840 180" role="img" aria-labelledby="data-motion-title"><title id="data-motion-title">A confidential document travels through an agent into a report, keeping its label</title><path class="route" d="M90 80H750"/><rect class="panel" x="10" y="18" width="170" height="140" rx="12"/><text x="30" y="50">Customer file</text><rect class="panel" x="660" y="18" width="170" height="140" rx="12"/><text x="680" y="50">New report</text><g transform="translate(385 60)"><g class="data-agent"><path d="M28 -10v10" stroke="#7ef0c2" stroke-width="2"/><circle cx="28" cy="-13" r="4" fill="#7ef0c2"/><rect class="agent-face" width="58" height="43" rx="14"/><rect class="agent-eye" x="16" y="15" width="6" height="10" rx="3"/><rect class="agent-eye" x="36" y="15" width="6" height="10" rx="3"/><path d="M12 51h10m14 0h10" stroke="#7ef0c2" stroke-width="5" stroke-linecap="round"/></g></g><text class="muted" x="365" y="148">Reads &amp; writes</text><g transform="translate(100 65)"><g class="data-parcel"><rect class="paper" width="40" height="48" rx="4"/><path class="ink" d="M8 12h24M8 24h24"/><rect x="-16" y="34" width="73" height="22" rx="4" fill="#f0c27e"/><text x="-10" y="49" style="fill:#282014;font-size:12px">Sensitive</text></g></g><text x="29" y="135" style="fill:#f0c27e;font-size:14px">Confidential</text><text class="data-report-tag" x="679" y="135" style="fill:#f0c27e;font-size:14px">Still confidential</text></svg></div><div class="motion-viewport data-portrait"><svg class="motion-scene" viewBox="0 0 320 365" role="img" aria-labelledby="data-portrait-title"><title id="data-portrait-title">A confidential document passes through an agent and remains confidential</title>
+<path class="route" d="M80 52V311"/>
+<rect class="panel" x="6" y="6" width="308" height="104" rx="12"/><text x="132" y="44">Customer file</text><text x="132" y="71" style="fill:#f0c27e;font-size:14px">Confidential</text>
+<rect class="paper" x="60" y="31" width="40" height="48" rx="4"/><path class="ink" d="M68 43h24M68 55h24"/>
+<g transform="translate(51 150)"><g class="data-agent"><path d="M28 -10v10" stroke="#7ef0c2" stroke-width="2"/><circle cx="28" cy="-13" r="4" fill="#7ef0c2"/><rect class="agent-face" width="58" height="43" rx="14"/><rect class="agent-eye" x="16" y="15" width="6" height="10" rx="3"/><rect class="agent-eye" x="36" y="15" width="6" height="10" rx="3"/><path d="M12 51h10m14 0h10" stroke="#7ef0c2" stroke-width="5" stroke-linecap="round"/></g></g><text x="132" y="171">Agent processes data</text><text class="muted" x="132" y="194">Reads &amp; writes</text>
+<rect class="panel" x="6" y="248" width="308" height="104" rx="12"/><text x="132" y="286">New report</text><text class="data-report-tag" x="132" y="313" style="fill:#f0c27e;font-size:14px">Still confidential</text>
+<rect class="data-report-tag paper" x="60" y="273" width="40" height="48" rx="4"/><path class="data-report-tag ink" d="M68 285h24M68 297h24"/>
+<g transform="translate(60 31)"><g class="data-parcel"><rect class="paper" width="40" height="48" rx="4"/><path class="ink" d="M8 12h24M8 24h24"/><rect x="-16" y="34" width="73" height="22" rx="4" fill="#f0c27e"/><text x="-10" y="49" style="fill:#282014;font-size:12px">Sensitive</text></g></g></svg></div><div class="data-routes"><div class="data-route"><div class="viz-node"><strong>Approved destination</strong><small>Model API or destination approved for labelled data</small><span class="route-label status">✓ Can receive the data</span></div></div><div class="data-route denied"><div class="viz-node"><strong>Unapproved website</strong><small>No approved route for this sensitive data</small><span class="route-label blocked">× Connection blocked</span></div></div></div><p class="caption">Simplified illustration: reading labelled data narrows the session’s outbound access. Copies and output from that session carry the restriction too.</p></div>
 <div class="steps"><div class="step"><span>01 / Your workflow</span><h3>Keep your current workflow</h3><p>Agent Immune works with Claude Code, Codex, and other coding agents. Keep using the tools you know, with added security safeguards.</p></div><div class="step"><span>02 / Let it run</span><h3>The boundary stays in place</h3><p>The agent and the processes it starts inherit the session’s restrictions.</p></div><div class="step"><span>03 / Your approval</span><h3>You have the final say</h3><p>If an agent needs more access, it can request permission. Its limits won't change unless you approve the request.</p></div></div>
 <div class="controls"><div class="control"><h3>Keep your credentials private</h3><p>Let agents use services like GitHub without giving them your API keys or access tokens. Agent Immune handles authentication for approved operations.</p></div><div class="control"><h3>Control its internet access</h3><p>Agents can connect to the AI services they need to operate. Connections to other websites and online services are blocked unless you approve them.</p></div><div class="control"><h3>Stop a misbehaving agent. Keep the others working.</h3><p>If an agent misbehaves, you can shut it down along with every process it launched. Other agents can continue their work uninterrupted.</p></div></div>
-</div></section>
+<div class="viz branch-viz" id="branch-story"><p class="viz-label">Stop one branch, keep the rest working</p><div class="branch-root"><div class="bot purple"><div class="bot-head" aria-hidden="true"><i class="eye"></i><i class="eye"></i></div><div class="bot-feet" aria-hidden="true"></div><span class="bot-name">Coordinator</span></div></div><div class="tree-stem" aria-hidden="true"></div><div class="branches"><div class="branch" id="backend-branch"><div class="bot "><div class="bot-head" aria-hidden="true"><i class="eye"></i><i class="eye"></i></div><div class="bot-feet" aria-hidden="true"></div><span class="bot-name">Backend</span></div><div class="branch-children"><div class="bot "><div class="bot-head" aria-hidden="true"><i class="eye"></i><i class="eye"></i></div><div class="bot-feet" aria-hidden="true"></div><span class="bot-name">Helper A</span></div><div class="bot "><div class="bot-head" aria-hidden="true"><i class="eye"></i><i class="eye"></i></div><div class="bot-feet" aria-hidden="true"></div><span class="bot-name">Helper B</span></div></div><div class="branch-status"><strong id="backend-branch-status">● Running</strong><small id="backend-branch-detail">Scope: ./backend</small></div></div><div class="branch"><div class="bot amber"><div class="bot-head" aria-hidden="true"><i class="eye"></i><i class="eye"></i></div><div class="bot-feet" aria-hidden="true"></div><span class="bot-name">Frontend</span></div><div class="branch-children"><div class="bot amber"><div class="bot-head" aria-hidden="true"><i class="eye"></i><i class="eye"></i></div><div class="bot-feet" aria-hidden="true"></div><span class="bot-name">Helper C</span></div></div><div class="branch-status"><strong>● Running</strong><small>Scope: ./frontend</small></div></div></div><div class="scene-phase" id="quarantine-note-phase" aria-hidden="true">01 / Working normally</div><p class="live-note" id="quarantine-note">Both branches are working within their granted scopes.</p><p class="caption">Illustration only. An unauthorized write is denied automatically; quarantine is a separate operator decision. Each cycle depicts a new example.</p></div></div></section>
 <section id="agent-contract"><div class="wrap"><p class="kicker">02 / Systematically check what an agent accomplished</p><h2>“Done” should come with evidence.</h2>
-<div class="explain"><div><div class="product-name">Agent Contract</div><p>Before you give an agent a task, define what success looks like. What must it deliver? When is it due? Which requirements must it meet?</p><p>Imagine asking an agent to prepare a sales report. You can require specific figures, a balanced table, and set a deadline.</p><p>Agent Contract checks the agent's work against the requirements you set. No more sloppy work.</p><a class="text-link" href="docs.html#ac-what">Read about contract verification →</a></div>
-<div class="scene"><div class="scene-head">Illustrative contract / prepare a sales report</div><div class="task">“Prepare a sales report with verified figures and a balanced table.”</div><div class="example-tabs" role="group" aria-label="Choose an illustrative contract outcome"><button type="button" aria-pressed="true" data-outcome="pass">All checks pass</button><button type="button" aria-pressed="false" data-outcome="fail">Incorrect figures</button></div><div class="event"><span>Finished within 10 minutes</span><span class="status">Pass</span></div><div class="event"><span>Sales report exists</span><span class="status">Pass</span></div><div class="event"><span>Required figures included</span><span class="status">Pass</span></div><div class="event"><span>Your tests check figures and table totals</span><span class="status" id="check-result">Pass</span></div><div class="verdict" id="verdict" aria-live="polite">fulfilled — every requirement passed</div><p class="caption">Example only. The verdict comes from file contents and real exit codes. A human trust approval may be needed before the verifier can read the output.</p></div></div>
+<div class="explain"><div><div class="product-name">Agent Contract</div><p>Before you give an agent a task, define what success looks like. What must it deliver? When is it due? Which requirements must it meet?</p><p>Imagine asking an agent to prepare a sales report. You can require specific figures, a balanced table, and set a deadline.</p><p>Agent Contract checks the agent's work against the requirements you set. No more sloppy work.</p><a class="text-link" href="docs.html#ac-what">Read about contract verification</a></div>
+<div class="viz report-demo" id="report-demo"><p class="viz-label">The delivery checkpoint</p><div class="report-top"><div class="bot purple"><div class="bot-head" aria-hidden="true"><i class="eye"></i><i class="eye"></i></div><div class="bot-feet" aria-hidden="true"></div><span class="bot-name">Report agent</span></div><div class="speech">“Done! Here’s the report.”</div></div><div class="report-paper"><div class="report-title">Sales report / Sample data</div><div class="report-line"><span>Product A</span><span>$120</span></div><div class="report-line"><span>Product B</span><span>$80</span></div><div class="report-line total" id="report-total-row"><span>Reported total</span><span id="report-total">$200</span></div></div><div class="inspection"><div class="check-seal" id="inspection-seal" aria-hidden="true">✓</div><p>Your test checks:<br><strong>$120 + $80 = $200</strong></p></div><div class="event"><span>Finished within 10 minutes</span><span class="status report-check">Pass</span></div><div class="event"><span>Required figures included</span><span class="status report-check">Pass</span></div><div class="event"><span>Table total matches the figures</span><span class="status" id="check-result">Pass</span></div><div class="scene-phase" id="verdict-phase" aria-hidden="true">01 / Verification</div><div class="verdict" id="verdict">fulfilled — every requirement passed</div><p class="caption">Illustration only. Agent Contract runs checks you supply; it does not invent quality criteria. A human trust approval may be needed before verification.</p></div></div>
 <div class="steps"><div class="step"><span>01 / Define done</span><h3>Set the requirements</h3><p>Define what the agent must deliver, the content, and when it's due. You decide what counts as a successful job before the work begins.</p></div><div class="step"><span>02 / Set a deadline</span><h3>Make deadlines count</h3><p>A missed deadline means a failed task.</p></div><div class="step"><span>03 / Check the evidence</span><h3>Verify the results</h3><p>Confirm the quality of work against your requirements. See what passed, what failed, and why.</p></div></div>
 </div></section>
 <section><div class="wrap"><p class="kicker">How they fit together</p><h2>A boundary for the work.<br>A check on the result.</h2><p class="lead">Agent Immune controls what an agent can do. Agent Contract checks whether it delivered what you asked for.</p>
@@ -408,6 +705,7 @@
 <div class="scene" style="margin-top:36px">
 <div class="scene-head">Future concept / An agent hires another agent</div>
 <div class="task">“Analyze this dataset. Deliver a verified report for an agreed fee.”</div>
+<div class="economy-stage" id="economy-story"><div class="economy-route"><div class="bot purple"><div class="bot-head" aria-hidden="true"><i class="eye"></i><i class="eye"></i></div><div class="bot-feet" aria-hidden="true"></div><span class="bot-name">Hiring agent</span></div><div><div class="exchange-line">Task + agreement</div><div class="exchange-line">Work + evidence</div></div><div class="bot "><div class="bot-head" aria-hidden="true"><i class="eye"></i><i class="eye"></i></div><div class="bot-feet" aria-hidden="true"></div><span class="bot-name">Specialist</span></div></div><div class="scene-phase economy-phase" id="economy-phase" aria-hidden="true">01 / Agreement</div><div class="economy-receipt" id="economy-receipt" data-outcome="reset"><div aria-hidden="true"><span class="coin">$</span><span class="coin">$</span><span class="coin">$</span></div><p id="economy-status">Agreed fee reserved. Delivery is waiting for verification.</p></div></div>
 <div class="flow">
 <div class="flow-card"><span class="product-name">01 / Agree</span><h3>Hired for a job</h3><p>The agents agree on the deliverable, deadline, price, and responsibilities before work begins.</p></div>
 <div class="arrow" aria-hidden="true">→</div>
@@ -427,7 +725,7 @@ $ agent-immune init .
 $ agent-immune run --session backend --write ./backend -- claude
 
 <span class="c"># Or run Codex in the frontend directory</span>
-$ agent-immune run --session frontend --write ./frontend -- codex</pre><p class="small">Private alpha · Linux / WSL2 · x86_64 · Landlock + bubblewrap required</p><a class="text-link" href="docs.html#requirements">Requirements and installation →</a>
+$ agent-immune run --session frontend --write ./frontend -- codex</pre><p class="small">Private alpha · Linux / WSL2 · x86_64 · Landlock + bubblewrap required</p><a class="text-link" href="docs.html#requirements">Requirements and installation</a>
 </div></section>
 <section><div class="wrap"><p class="kicker">A few practical questions</p><h2>What should I know before trying it?</h2>
 <details><summary>Do I need to switch from Claude Code or Codex?</summary><p>No. Keep using the coding agents you already know. Agent Immune controls what they can do, while Agent Contract checks whether their work meets your requirements.</p></details>
@@ -439,7 +737,107 @@ $ agent-immune run --session frontend --write ./frontend -- codex</pre><p class=
 <section id="contact"><div class="wrap"><div class="contact-panel"><p class="kicker">Try it on your own workflow</p><h2>Give your next agent a clear scope.</h2><p class="lead">Tell us what you use your agents for. We’ll share the private alpha and help you get started.</p><div class="cta-row" style="margin-top:28px"><a class="btn btn-primary" href="mailto:strentis.ai@gmail.com?subject=Strentis%20alpha%20access">Request alpha access</a><a class="btn btn-ghost" href="docs.html">Read the docs</a></div><p class="small" style="margin-top:20px">strentis.ai@gmail.com</p></div></div></section>
 <footer><div class="wrap"><div class="foot-dim">© 2026 Strentis. Building the foundations for an economy of AI agents.</div><div class="foot-links"><a href="docs.html">Documentation</a></div></div></footer>
 <script>
-document.querySelectorAll('[data-outcome]').forEach(function(button){button.addEventListener('click',function(){var passed=button.dataset.outcome==='pass';document.querySelectorAll('[data-outcome]').forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});var check=document.getElementById('check-result');check.textContent=passed?'Pass':'Fail';check.className=passed?'status':'blocked';var verdict=document.getElementById('verdict');verdict.textContent=passed?'fulfilled — every requirement passed':'breached — your tests rejected the report figures';verdict.className=passed?'verdict':'verdict fail';});});
+// Illustrative scenes only. All state is local to this page; no real approvals or payments.
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const preference=matchMedia('(prefers-reduced-motion: reduce)');
+  const toggle=$('site-motion');
+  let userPaused=false;
+  const scenes=[];
+  function text(id,value){$(id).textContent=value;}
+  function phase(id,label,tone='') {text(id,label);$(id).dataset.tone=tone;}
+  function restart(el,cls){el.classList.remove(cls,'is-complete');void el.offsetWidth;el.classList.add(cls);}
+  function add(id,steps,staticView){
+    const el=$(id);scenes.push({el,steps,staticView,index:0,remaining:steps[0][0],started:false,visible:false,active:false,timer:null,start:0});
+  }
+  const hero=$('hero-story'),data=$('data-story');
+  add('hero-story',[[7200,()=>restart(hero,'is-playing')],[4400,()=>{hero.classList.remove('is-playing');hero.classList.add('is-complete');}]],()=>{hero.classList.remove('is-playing');hero.classList.add('is-complete');});
+  add('data-story',[[6000,()=>restart(data,'is-playing')],[4200,()=>{data.classList.remove('is-playing');data.classList.add('is-complete');}]],()=>{data.classList.remove('is-playing');data.classList.add('is-complete');});
+  const permission=$('permission-demo');
+  function permissionState(state,label,note,tone,gate='×'){
+    permission.dataset.state=state;permission.dataset.approved=String(state==='approved');
+    text('permission-gate',gate);phase('permission-note-phase',label,tone);text('permission-note',note);
+  }
+  const deny=()=>permissionState('denied','03 / Write denied','Blocked at the gate. The agent cannot write to ./frontend or grant itself access.','bad');
+  add('permission-demo',[
+    [1200,()=>permissionState('ready','01 / Granted scope','The worker is authorized to edit ./backend only.','','×')],
+    [3000,()=>permissionState('inside','02 / Authorized work','The agent edits backend files inside its granted scope.','ok')],
+    [2000,()=>permissionState('attempt','03 / Outside scope','The agent attempts to reach frontend files.','wait')],
+    [3700,deny],
+    [3000,()=>permissionState('waiting','04 / Human decision','A wider scope requires explicit human approval. The current run remains confined.','wait')],
+    [4800,()=>permissionState('approved','05 / Approved · New run','The human approves a wider scope. Only a new session run can use that authority.','ok','✓')]
+  ],deny);
+  const branch=$('backend-branch');
+  function quarantine(state){
+    const stopped=state==='stopped', denied=state==='denied';
+    branch.dataset.state=state;branch.classList.toggle('stopped',stopped);
+    branch.querySelectorAll('.bot').forEach(b=>b.classList.toggle('idle',stopped));
+    text('backend-branch-status',stopped?'■ Quarantined':denied?'× Write denied':'● Running');
+    text('backend-branch-detail',stopped?'Backend + helpers stopped':denied?'Target: ./frontend':'Scope: ./backend');
+    phase('quarantine-note-phase',stopped?'03 / Human quarantines branch':denied?'02 / Unauthorized action blocked':'01 / Working normally',stopped||denied?'bad':'ok');
+    text('quarantine-note',stopped?'After the denied write to ./frontend, the operator quarantines Backend and both helpers. Frontend keeps working.':denied?'Backend attempts to modify ./frontend, outside its granted scope. Agent Immune blocks the write.':'Both branches are executing within their granted authority.');
+  }
+  add('branch-story',[[3000,()=>quarantine('running')],[4200,()=>quarantine('denied')],[5500,()=>quarantine('stopped')]],()=>quarantine('stopped'));
+  const report=$('report-demo');
+  function reportState(passed,checking){
+    report.classList.remove('is-checking');
+    text('report-total',passed?'$200':'$250');
+    $('report-total-row').classList.toggle('wrong',!checking&&!passed);
+    const check=$('check-result'),seal=$('inspection-seal'),verdict=$('verdict');
+    check.textContent=checking?'Checking…':passed?'Pass':'Fail';check.className=checking?'waiting':passed?'status':'blocked';
+    report.querySelectorAll('.report-check').forEach(c=>{c.textContent=checking?'Checking…':'Pass';c.className='report-check '+(checking?'waiting':'status');});
+    seal.textContent=checking?'…':passed?'✓':'×';seal.style.color=checking?'var(--text-dim)':passed?'var(--accent)':'var(--danger)';seal.style.borderColor=seal.style.color;
+    verdict.className='verdict '+(checking?'pending':passed?'':'fail');
+    verdict.textContent=checking?'Checking the deliverable against the agreed requirements…':passed?'fulfilled — every requirement passed':'breached — reported $250; your test expected $200';
+    phase('verdict-phase',checking?'01 / Independent verification':passed?'02 / Contract fulfilled':'02 / Contract breached',checking?'wait':passed?'ok':'bad');
+    if(checking){void report.offsetWidth;report.classList.add('is-checking');}
+  }
+  add('report-demo',[[2000,()=>reportState(true,true)],[4700,()=>reportState(true,false)],[2000,()=>reportState(false,true)],[5200,()=>reportState(false,false)]],()=>reportState(false,false));
+  const economy=$('economy-story'),receipt=$('economy-receipt');
+  function economic(stage,outcome){
+    economy.dataset.stage=stage;receipt.dataset.outcome=outcome;receipt.classList.toggle('settled',outcome==='pass');
+    phase('economy-phase',stage==='agreement'?'01 / Agreement':stage==='delivery'?'02 / Work delivered':outcome==='pass'?'03 / Verified · Fee released':'03 / Breach · Fee held',stage==='settlement'?(outcome==='pass'?'ok':'bad'):'wait');
+    text('economy-status',stage==='agreement'?'Agreed fee reserved before the specialist starts.':stage==='delivery'?'Work and evidence returned. The agreed checks determine settlement.':outcome==='pass'?'Future concept: the checks pass. The agreed fee is paid to the specialist.':'Future concept: a requirement fails. Settlement follows the agreed breach rules; payment is not released automatically.');
+  }
+  add('economy-story',[[2400,()=>economic('agreement','reset')],[2200,()=>economic('delivery','reset')],[4500,()=>economic('settlement','pass')],[2400,()=>economic('agreement','reset')],[2200,()=>economic('delivery','reset')],[5000,()=>economic('settlement','fail')]],()=>economic('settlement','pass'));
+  function suspend(scene){
+    if(scene.timer!==null){clearTimeout(scene.timer);scene.timer=null;scene.remaining=Math.max(0,scene.remaining-(performance.now()-scene.start));}
+    scene.active=false;scene.el.classList.add('auto-paused');
+  }
+  function schedule(scene){
+    scene.start=performance.now();scene.timer=setTimeout(()=>{
+      scene.timer=null;if(!scene.active)return;
+      scene.index=(scene.index+1)%scene.steps.length;scene.remaining=scene.steps[scene.index][0];
+      scene.steps[scene.index][1]();schedule(scene);
+    },scene.remaining);
+  }
+  function sync(scene){
+    const run=scene.visible&&!document.hidden&&!userPaused&&!preference.matches;
+    if(!run){if(scene.active)suspend(scene);return;}
+    if(scene.active)return;
+    scene.active=true;scene.el.classList.remove('auto-paused');
+    if(!scene.started){scene.started=true;scene.steps[scene.index][1]();}
+    schedule(scene);
+  }
+  function refresh(){scenes.forEach(sync);}
+  function reduced(){
+    toggle.hidden=preference.matches;
+    if(preference.matches){scenes.forEach(s=>{suspend(s);s.staticView();s.started=false;s.index=0;s.remaining=s.steps[0][0];});}
+    else refresh();
+  }
+  toggle.addEventListener('click',()=>{userPaused=!userPaused;toggle.textContent=userPaused?'Resume motion':'Pause motion';toggle.setAttribute('aria-pressed',String(userPaused));refresh();});
+  document.addEventListener('visibilitychange',refresh);
+  if(preference.addEventListener)preference.addEventListener('change',reduced);else preference.addListener(reduced);
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{const scene=scenes.find(s=>s.el===entry.target);scene.visible=entry.isIntersecting&&entry.intersectionRatio>=.15;sync(scene);});},{threshold:[0,.15]});
+    scenes.forEach(s=>observer.observe(s.el));
+  }else{
+    const visible=()=>{scenes.forEach(s=>{const r=s.el.getBoundingClientRect();s.visible=r.bottom>0&&r.top<innerHeight;});refresh();};
+    addEventListener('scroll',visible,{passive:true});addEventListener('resize',visible);visible();
+  }
+  reduced();
+})();
 </script>
 </body>
 </html>
